@@ -10,7 +10,7 @@ sudo apt-get upgrade
 
 Allow to login with password:
 ```
-sudo vim /etc/ssh/sshd_config
+sudo nano /etc/ssh/sshd_config
 ```
 Set password auth to yes
 ```
