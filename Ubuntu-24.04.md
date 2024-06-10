@@ -19,6 +19,7 @@ PasswordAuthentication yes
 Restart service
 ```
 sudo service ssh restart
+sudo systemctl restart ssh
 ```
 Create a wsgi user
 ```
