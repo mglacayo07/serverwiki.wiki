@@ -20,4 +20,9 @@ Restart service
 ```
 sudo service ssh restart
 ```
+Create a wsgi user
+```
+sudo adduser wsgi
+sudo usermod -aG sudo wsgi
+```
 
