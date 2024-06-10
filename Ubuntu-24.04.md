@@ -17,5 +17,7 @@ Set password auth to yes
 PasswordAuthentication yes
 ```
 Restart service
-
+```
+sudo service ssh restart
+```
 
