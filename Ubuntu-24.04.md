@@ -14,7 +14,6 @@ sudo nano /etc/ssh/sshd_config
 ```
 Set password auth to yes
 ```
-PubkeyAuthentication no
 
 PasswordAuthentication yes
 ```
