@@ -27,3 +27,13 @@ sudo adduser wsgi
 sudo usermod -aG sudo wsgi
 ```
 
+
+```
+sudo mkdir /home/wsgi/.ssh
+sudo ssh-keygen -t rsa -f /home/wsgi/.ssh/id_rsa
+sudo -i
+sudo cat /home/wsgi/.ssh/id_rsa.pub >> /home/wsgi/.ssh/authorized_keys
+sudo chmod 600 /home/wsgi/.ssh/authorized_keys
+sudo chown wsgi:wsgi /home/wsgi/.ssh/authorized_keys
+
+```
