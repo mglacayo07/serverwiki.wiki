@@ -22,6 +22,12 @@ Creamos el usuario y llenamos sus datos
 sudo adduser wsgi
 ```
 
+Le damos todos los permisos al usuario
+```
+sudo usermod -aG sudo wsgi
+```
+
+
 Reiniciamos ssh
 ```
 sudo systemctl restart ssh
