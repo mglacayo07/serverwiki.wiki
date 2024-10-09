@@ -1,5 +1,3 @@
-# Configuración de Servidor Ubuntu 22.04 en AWS para Proyecto Django con Nginx
-
 ## 1. Crear un servidor en AWS
 
 ### 1.1 Crear una instancia EC2
