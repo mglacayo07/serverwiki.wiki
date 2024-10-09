@@ -36,15 +36,41 @@ DATABASES = {
 ```bash
 python manage.py migrate
 ```
-3. Instalar y configurar Gunicorn:
+3. Instalar y configurar uWSGI:
 * Instala Gunicorn:
 ```bash
-pip install gunicorn
+sudo apt update
+sudo apt install python3-pip python3-dev build-essential
+pip install uwsgi
 ```
-* Ejecuta Gunicorn para probar:
+Probar uWSGI con tu proyecto Django
+*Para probar que uWSGI funciona con tu proyecto, ve al directorio del proyecto, activa el entorno virtual, y ejecuta uWSGI:
 ```bash
-gunicorn --workers 3 --bind 0.0.0.0:8000 mi_proyecto_django.wsgi:application
+cd /ruta/a/tu/proyecto
+source venv/bin/activate
+uwsgi --http :8000 --module mi_proyecto_django.wsgi
 ```
+* Crea un archivo de configuración de uWSGI en la carpeta de tu proyecto:
+```bash
+nano /ruta/a/tu/proyecto/mi_proyecto_uwsgi.ini
+```
+* Añade el siguiente contenido (ajusta las rutas según tu configuración):
+```bash
+[uwsgi]
+chdir = /ruta/a/tu/proyecto
+module = mi_proyecto_django.wsgi:application
+home = /ruta/a/tu/proyecto/venv
+
+master = true
+processes = 5
+
+socket = /ruta/a/tu/proyecto/mi_proyecto.sock
+chmod-socket = 660
+vacuum = true
+
+logto = /ruta/a/tu/proyecto/logs/uwsgi.log
+```
+
 4. Configurar Nginx:
 * Instala Nginx:
 ```bash
@@ -61,19 +87,16 @@ server {
     server_name <tu-dominio-o-ip>;
 
     location / {
-        proxy_pass http://127.0.0.1:8000;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
+        include uwsgi_params;
+        uwsgi_pass unix:/ruta/a/tu/proyecto/mi_proyecto.sock;
     }
 
     location /static/ {
-        alias /ruta/a/static/files/;
+        alias /ruta/a/tu/proyecto/static/;
     }
 
     location /media/ {
-        alias /ruta/a/media/files/;
+        alias /ruta/a/tu/proyecto/media/;
     }
 }
 ```
@@ -82,4 +105,25 @@ server {
 sudo ln -s /etc/nginx/sites-available/mi_proyecto_django /etc/nginx/sites-enabled
 sudo nginx -t
 sudo systemctl restart nginx
+```
+5. Crear un servicio systemd para uWSGI
+Es recomendable crear un archivo de servicio systemd para gestionar `uWSGI`, de forma que se inicie automáticamente al reiniciar el servidor.
+* Crea el archivo de servicio:
+```bash
+sudo nano /etc/systemd/system/uwsgi.service
+```
+Añade la siguiente configuración:
+```bash
+[Unit]
+Description=uWSGI instance to serve my Django project
+After=network.target
+
+[Service]
+User=wsgi
+Group=www-data
+WorkingDirectory=/ruta/a/tu/proyecto
+ExecStart=/ruta/a/tu/proyecto/venv/bin/uwsgi --ini /ruta/a/tu/proyecto/mi_proyecto_uwsgi.ini
+
+[Install]
+WantedBy=multi-user.target
 ```
