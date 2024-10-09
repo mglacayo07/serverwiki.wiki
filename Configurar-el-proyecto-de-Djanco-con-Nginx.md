@@ -36,3 +36,50 @@ DATABASES = {
 ```bash
 python manage.py migrate
 ```
+3. Instalar y configurar Gunicorn:
+* Instala Gunicorn:
+```bash
+pip install gunicorn
+```
+* Ejecuta Gunicorn para probar:
+```bash
+gunicorn --workers 3 --bind 0.0.0.0:8000 mi_proyecto_django.wsgi:application
+```
+4. Configurar Nginx:
+* Instala Nginx:
+```bash
+pip install nginx
+```
+* Configura Nginx para servir tu aplicación:
+```bash
+sudo nano /etc/nginx/sites-available/mi_proyecto_django
+```
+* Añade la siguiente configuración:
+```bash
+server {
+    listen 80;
+    server_name <tu-dominio-o-ip>;
+
+    location / {
+        proxy_pass http://127.0.0.1:8000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    location /static/ {
+        alias /ruta/a/static/files/;
+    }
+
+    location /media/ {
+        alias /ruta/a/media/files/;
+    }
+}
+```
+* Enlaza y activa el sitio:
+```bash
+sudo ln -s /etc/nginx/sites-available/mi_proyecto_django /etc/nginx/sites-enabled
+sudo nginx -t
+sudo systemctl restart nginx
+```
