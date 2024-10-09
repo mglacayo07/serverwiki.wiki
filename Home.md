@@ -1,5 +1,6 @@
-## Configuración desde 0
+# Configuración de Servidor Ubuntu 22.04 en AWS para Proyecto Django con Nginx
 1. Servidor AWS y usuario wsgi [[aquí](https://github.com/mglacayo07/serverwiki/wiki/Servidor-AWS-y-Usuario-wsgi)]
+2. Configurar MySQL [[aquí](https://github.com/mglacayo07/serverwiki/wiki/Instalar-MySQL)]
 
 
 ## Configuración anterior
