@@ -48,7 +48,7 @@ gunicorn --workers 3 --bind 0.0.0.0:8000 mi_proyecto_django.wsgi:application
 4. Configurar Nginx:
 * Instala Nginx:
 ```bash
-pip install nginx
+sudo apt install nginx
 ```
 * Configura Nginx para servir tu aplicación:
 ```bash
