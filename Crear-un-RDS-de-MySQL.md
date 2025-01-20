@@ -7,8 +7,17 @@
 4. Elige MySQL como motor de la base.
 5. Modifica el nombre del identificador y usuario maestro de la base de datos.
 6. Conecta la instancia de EC2 con la cuál estará relacionado.
-7. Crea la base de datos.
+7. Seleccione la auto administración de la contraseña.
+8. Crea la base de datos.
 
-
-
+### 3.2 Configura en la instancia EC2 la conexión
+1. Conectate al servidor de la instancia
+2. Instala mysql 
+```
+sudo apt install mysql-client-core-8.0
+```
+3. Conectate a la instancia de la base de datos
+```mysql
+mysql -h XXXX.xxxx.rds.amazonaws.com -u root -p
+```
 
