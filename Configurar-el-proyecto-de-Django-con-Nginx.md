@@ -105,6 +105,7 @@ server {
 sudo ln -s /etc/nginx/sites-available/mi_proyecto_django /etc/nginx/sites-enabled
 sudo nginx -t
 sudo systemctl restart nginx
+sudo usermod -aG wsgi www-data
 ```
 5. Crear un servicio systemd para uWSGI
 Es recomendable crear un archivo de servicio systemd para gestionar `uWSGI`, de forma que se inicie automáticamente al reiniciar el servidor.
