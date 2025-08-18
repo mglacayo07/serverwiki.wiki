@@ -37,8 +37,10 @@ KbdInteractiveAuthentication yes
 ```
 Reiniciar el servicio SSH:
 ```bash
-sudo systemctl restart sshd
+sudo systemctl restart ssh
 ```
+
+
 En una nueva terminal prueba la conexión a tu servidor
 ```bash
 ssh wsgi@<tu-dirección-ip-pública>
