@@ -23,19 +23,11 @@ mysql -h XXXX.xxxx.rds.amazonaws.com -u root -p
 
 ### 3.3 Configura tu variable de ambiente para tu host
 1. Conectate al servidor
-2. Abre el archivo `.bashrc` (si usas Bash) o `.bash_profile` (dependiendo de tu distribución Linux) en tu editor de texto favorito, por ejemplo:
+2. Abre el archivo `/etc/hosts` en tu editor de texto favorito, por ejemplo:
 ```
-nano ~/.bashrc
+nano /etc/hosts
 ```
 3. Agrega la siguiente línea al final del archivo:
 ```
-export db=mydbinstance.cxj8xqvbe3m5.us-west-2.rds.amazonaws.com
-```
-4. Para que los cambios surtan efecto, ejecuta:
-```
-source ~/.bashrc
-```
-O, si modificaste .bash_profile, usa:
-```
-source ~/.bash_profile
+export db=mydbinstance.cxj6xqvbe3m5.us-west-2.rds.amazonaws.com
 ```
