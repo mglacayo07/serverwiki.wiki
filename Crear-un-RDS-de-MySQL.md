@@ -25,7 +25,7 @@ mysql -h XXXX.xxxx.rds.amazonaws.com -u root -p
 1. Conectate al servidor
 2. Abre el archivo `/etc/hosts` en tu editor de texto favorito, por ejemplo:
 ```
-nano /etc/hosts
+sudo nano /etc/hosts
 ```
 3. Agrega la siguiente línea al final del archivo:
 ```
