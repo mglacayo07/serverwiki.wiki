@@ -2,6 +2,7 @@
 1. Instalar dependencias para Django:
 * Asegúrate de estar logueado como `wsgi`. Luego, instala las siguientes dependencias:
 ```bash
+sudo apt update && sudo apt upgrade -y
 sudo apt install python3-pip python3-dev libmysqlclient-dev python3-venv
 ```
 2. Configurar el proyecto Django:
