@@ -18,6 +18,7 @@ source venv/bin/activate
 ```
 * Instala las dependencias del proyecto:
 ```bash
+sudo apt install mysql-server -y
 pip install -r requirements.txt
 ```
 * Configura el archivo de settings.py de Django para conectarse a la base de datos MySQL:
