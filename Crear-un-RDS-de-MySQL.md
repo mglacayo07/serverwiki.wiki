@@ -29,5 +29,5 @@ nano /etc/hosts
 ```
 3. Agrega la siguiente línea al final del archivo:
 ```
-export db=mydbinstance.cxj6xqvbe3m5.us-west-2.rds.amazonaws.com
+IPmydbinstance.cxj6xqvbe3m5.us-west-2.rds.amazonaws.com db
 ```
